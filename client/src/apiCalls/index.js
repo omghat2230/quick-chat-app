@@ -2,7 +2,7 @@
 import axios from "axios";
 
 export const axiosInstance = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: "https://quick-chat-app-j82u.onrender.com",
 });
 
 axiosInstance.interceptors.request.use(

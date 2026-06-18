@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import socket from "../socket";
+// import socket from "../socket";
 import Header from "../components/Header";
 import SideBar from "../components/SideBar";
 import ChatArea from "../components/ChatArea";
+import {io} from 'socket.io-client'
 
+const socket = io('https://quick-chat-app-j82u.onrender.com')
 const Home = () => {
 
-  const { user } = useSelector((state) => state.user);
+  const { selectedChat, user } = useSelector((state) => state.user);
   const [onlineUsers, setOnlineUsers] = useState([]);
 
   useEffect(() => {
@@ -39,10 +41,10 @@ const Home = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fdedec]">
-      <Header />
+      <Header socket={socket} />
       <div className="w-[90%] mx-auto flex flex-1 p-10">
-        <SideBar onlineUsers={onlineUsers} />
-        <ChatArea socket={socket}/>
+        <SideBar socket={socket} onlineUsers={onlineUsers} />
+        {selectedChat && <ChatArea socket={socket}/>}
       </div>
     </div>
   );
